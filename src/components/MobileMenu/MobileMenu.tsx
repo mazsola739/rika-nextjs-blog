@@ -1,5 +1,3 @@
-'use client';
-
 import { useRef } from 'react';
 import styles from './MobileMenu.module.scss';
 import Nav from '../Nav/Nav';

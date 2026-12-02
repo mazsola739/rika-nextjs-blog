@@ -1,5 +1,3 @@
-import type { Route } from 'next';
-
 /** Number of posts on one page of the "All Blog Posts" section. */
 export const POSTS_PER_PAGE = 6;
 
@@ -11,4 +9,4 @@ export const getPageCount = (postCount: number) => Math.max(1, Math.ceil(postCou
  * static pages pre-rendered at build time: `/page/2/`, `/page/3/`, ...
  * (with a trailing slash, see `trailingSlash` in `next.config.ts`).
  */
-export const getPageRoute = (page: number) => (page === 1 ? '/' : `/page/${page}/`) as Route;
+export const getPageRoute = (page: number) => (page === 1 ? '/' : `/page/${page}/`);

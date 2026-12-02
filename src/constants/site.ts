@@ -1,6 +1,6 @@
 /**
- * Site-wide settings. The values that depend on where the site is hosted come
- * from environment variables at build time (set by the GitHub Pages workflow).
+ * Site-wide settings. The value that depends on where the site is hosted comes
+ * from an environment variable at build time (set by the GitHub Pages workflow).
  */
 
 /**
@@ -11,9 +11,6 @@
  * `next/image` sources from `public/` need it added by hand.
  */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-
-/** Public URL of the site (including the base path), used for the absolute links in the RSS feed. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `http://localhost:1111${BASE_PATH}`;
 
 /** The author's portfolio, which links back to this blog. */
 export const PORTFOLIO_URL = 'https://mazsola739.github.io/mazsola739/';

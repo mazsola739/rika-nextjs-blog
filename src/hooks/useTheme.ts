@@ -3,7 +3,7 @@ import { DEFAULT_THEME, THEME_STORAGE_KEY, type Theme } from '@/constants/theme'
 
 /*
  * The `data-theme` attribute on <html> is the single source of truth for the
- * theme: the CSS reads it, the inline script in the root layout sets it before
+ * theme: the CSS reads it, the inline script in `_document.tsx` sets it before
  * the first paint, and this hook subscribes to it. No context provider needed.
  */
 

@@ -1,0 +1,112 @@
+@use '../../styles/index' as *;
+
+// The Contact me link of the footer and its window.
+.open {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--date-color);
+  }
+}
+
+.contact {
+  width: min(440px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--background-color);
+  color: var(--text-color);
+  text-align: left;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+}
+
+.top {
+  @include flex-layout(row, space-between, flex-start);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: $font-size-post-title;
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--pagination-hover-bg);
+    color: var(--pagination-hover-text);
+  }
+}
+
+.form {
+  @include flex-layout(column, flex-start, stretch);
+  gap: 12px;
+  font-size: $font-size-tag;
+}
+
+.field {
+  @include flex-layout(column, flex-start, stretch);
+  gap: 4px;
+  font-weight: 600;
+}
+
+.input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--background-color);
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.send {
+  align-self: center;
+  width: 160px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--pagination-hover-bg);
+  color: var(--pagination-hover-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.status {
+  min-height: 20px;
+  text-align: center;
+}
+
+.note {
+  font-size: 12px;
+}

@@ -1,24 +1,17 @@
 import BlogPost from '@/components/BlogPost/BlogPost';
 import Pagination from '@/components/Pagination/Pagination';
-import { getPageCount, POSTS_PER_PAGE } from '@/utils/pagination';
 import { BlogPostListProps } from './BlogPostList.props';
 import styles from './BlogPostList.module.scss';
-
-/** Number of posts in the "Recent Blog Posts" section. */
-const RECENT_POSTS_COUNT = 4;
 
 /** Image `sizes` matching the grid columns, so the browser downloads the right image width. */
 const RECENT_IMAGE_SIZES = '(min-width: 768px) 50vw, 100vw';
 const ALL_IMAGE_SIZES = '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw';
 
 /**
- * Home page content with two sections: "Recent Blog Posts" (the newest posts)
- * and "All Blog Posts" (paginated). Server component.
+ * The listing with two sections: "Recent Blog Posts" (the newest posts)
+ * and "All Blog Posts" (paginated).
  */
-const BlogPostList = ({ posts, currentPage }: BlogPostListProps) => {
-  const recentPosts = posts.slice(0, RECENT_POSTS_COUNT);
-  const pagePosts = posts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
-
+const BlogPostList = ({ recentPosts, pagePosts, totalPages, currentPage }: BlogPostListProps) => {
   return (
     <div className={styles['blog-post-list']}>
       <section className={styles.section} aria-labelledby="recent-posts-title">
@@ -27,8 +20,8 @@ const BlogPostList = ({ posts, currentPage }: BlogPostListProps) => {
         </h2>
         <div className={styles['recent-posts']}>
           {recentPosts.map((post, index) => (
-            // The first image is the largest one above the fold, so it is preloaded.
-            <BlogPost key={post.id} post={post} imageSizes={RECENT_IMAGE_SIZES} preloadImage={index === 0} />
+            // The first image is the largest one above the fold, so it is loaded first.
+            <BlogPost key={post.id} post={post} imageSizes={RECENT_IMAGE_SIZES} priority={index === 0} />
           ))}
         </div>
       </section>
@@ -42,7 +35,7 @@ const BlogPostList = ({ posts, currentPage }: BlogPostListProps) => {
             <BlogPost key={post.id} post={post} imageSizes={ALL_IMAGE_SIZES} />
           ))}
         </div>
-        <Pagination totalPages={getPageCount(posts.length)} currentPage={currentPage} />
+        <Pagination totalPages={totalPages} currentPage={currentPage} />
       </section>
     </div>
   );

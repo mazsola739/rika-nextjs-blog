@@ -1,7 +1,4 @@
-'use client';
-
-import type { Route } from 'next';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/router';
 import ReactPaginate from 'react-paginate';
 import { BASE_PATH } from '@/constants/site';
 import { getPageRoute } from '@/utils/pagination';
@@ -10,7 +7,7 @@ import { PaginationProps } from './Pagination.props';
 import { ArrowLeft, ArrowRight } from '../Icons/Icons';
 
 /** Route of a page of "All Blog Posts". The hash scrolls back to the top of the section. */
-const pageRoute = (page: number) => `${getPageRoute(page)}#all-posts` as Route;
+const pageRoute = (page: number) => `${getPageRoute(page)}#all-posts`;
 
 /**
  * Pagination for "All Blog Posts", built on `react-paginate`.

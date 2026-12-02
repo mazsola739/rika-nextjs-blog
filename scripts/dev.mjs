@@ -13,8 +13,7 @@ const URL = `http://localhost:${PORT}`;
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve('next/dist/bin/next');
 
-// Turbopack is the default bundler since Next.js 16, no flag needed.
-const server = spawn(process.execPath, [nextBin, 'dev', '-p', PORT], { stdio: 'inherit' });
+const server = spawn(process.execPath, [nextBin, 'dev', '--turbopack', '-p', PORT], { stdio: 'inherit' });
 server.on('exit', (code) => process.exit(code ?? 0));
 
 /** Opens a URL in the default browser of the current OS. */

@@ -2,7 +2,7 @@
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
- * Formats a date string for display, e.g. `"Wednesday, Nov 18, 2026"`.
+ * Formats a date string for display, e.g. `"Saturday, Nov 18, 2023"`.
  * @param date - An ISO 8601 date string.
  */
 export const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

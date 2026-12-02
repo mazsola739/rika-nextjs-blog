@@ -1,7 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/router';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import { navLinks } from '@/constants/nav';
 import styles from './Nav.module.scss';
@@ -11,7 +9,7 @@ import styles from './Nav.module.scss';
  * and the mobile menu. The link of the current page gets `aria-current="page"`.
  */
 const Nav = () => {
-  const pathname = usePathname();
+  const { pathname } = useRouter();
 
   return (
     <nav className={styles.nav} aria-label="Main">

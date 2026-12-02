@@ -10,12 +10,12 @@ import { ArrowUpRight } from '../Icons/Icons';
  * Blog post card: cover image, date and stats, title, a short excerpt
  * (first 80 characters), tags and a "Read more" link to the post page.
  */
-const BlogPost = ({ post, imageSizes, preloadImage = false }: BlogPostProps) => {
-  const href = `/posts/${post.id}` as const;
+const BlogPost = ({ post, imageSizes, priority = false }: BlogPostProps) => {
+  const href = `/posts/${post.id}/`;
 
   return (
     <article className={styles['blog-post']}>
-      <Image src={post.image} alt={post.title} width={800} height={400} sizes={imageSizes} preload={preloadImage} className={styles['blog-post-image']} />
+      <Image src={post.image} alt={post.title} width={800} height={400} sizes={imageSizes} priority={priority} className={styles['blog-post-image']} />
 
       <div className={styles['blog-post-content']}>
         <p className={styles['blog-post-date']}>

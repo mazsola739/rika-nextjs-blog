@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import { BASE_PATH } from '@/constants/site';
 import { useTheme } from '@/hooks/useTheme';

@@ -1,7 +1,7 @@
 import { ExternalLinkProps } from './ExternalLink.props';
 
 /**
- * Link that leaves the blog (portfolio, GitHub, RSS feed, ...). It opens in a
+ * Link that leaves the blog (portfolio, GitHub, ...). It opens in a
  * new tab, so the blog stays open in the current one.
  *
  * `rel="noopener noreferrer"` keeps the new page from accessing this one, and
