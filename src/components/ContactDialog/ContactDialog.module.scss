@@ -16,16 +16,22 @@
   }
 }
 
+// The window never scrolls: it is a column that fits the screen, and the message field gives up height.
 .contact {
   width: min(440px, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 24px;
+  overflow: hidden;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--background-color);
   color: var(--text-color);
   text-align: left;
+
+  &[open] {
+    @include flex-layout(column, flex-start, stretch);
+  }
 
   &::backdrop {
     background: rgb(0 0 0 / 0.6);
@@ -34,65 +40,120 @@
 
 .top {
   @include flex-layout(row, space-between, flex-start);
+  flex-shrink: 0;
   gap: 16px;
   margin-bottom: 16px;
 }
 
+// Like the post titles of the blog list.
 .title {
   font-size: $font-size-post-title;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
+.intro {
+  margin-top: 8px;
+  color: var(--blog-post-color);
+  font-size: $font-size-tag;
+}
+
+// Like the page buttons of the pagination.
 .close {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: none;
-  border-radius: 50%;
+  border-radius: 8px;
   background: none;
-  color: inherit;
+  color: var(--pagination-base);
   cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 
   &:hover {
-    background: var(--pagination-hover-bg);
+    background-color: var(--pagination-hover-bg);
     color: var(--pagination-hover-text);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
 .form {
   @include flex-layout(column, flex-start, stretch);
+  flex: 1 1 auto;
   gap: 12px;
+  min-height: 0;
   font-size: $font-size-tag;
 }
 
 .field {
   @include flex-layout(column, flex-start, stretch);
-  gap: 4px;
+  flex-shrink: 0;
+  gap: 6px;
   font-weight: 600;
 }
 
+.message-field {
+  flex-shrink: 1;
+  min-height: 0;
+}
+
 .input {
-  padding: 8px 12px;
+  height: 40px;
+  padding: 0 12px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--background-color);
   color: var(--text-color);
   font: inherit;
+  font-size: $font-size;
   font-weight: 400;
-  resize: vertical;
+
+  &:focus-visible {
+    outline: 2px solid var(--date-color);
+    outline-offset: 1px;
+  }
 }
 
+// Five lines high, but on a short screen it shrinks down to two lines.
+textarea.input {
+  flex: 1 1 auto;
+  height: 128px;
+  min-height: 2.5em;
+  padding: 8px 12px;
+  resize: none;
+}
+
+// The status message on the left, the Send button on the right.
+.actions {
+  @include flex-layout(row, flex-end, center);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.status {
+  flex: 1 1 auto;
+}
+
+// The same button as on the 404 page.
 .send {
-  align-self: center;
-  width: 160px;
-  margin-top: 4px;
-  padding: 10px 18px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  height: 40px;
+  padding: 0 18px;
   border: none;
   border-radius: 8px;
   background-color: var(--pagination-hover-bg);
   color: var(--pagination-hover-text);
   font: inherit;
+  font-size: $font-size;
   font-weight: 600;
   cursor: pointer;
 
@@ -102,11 +163,9 @@
   }
 }
 
-.status {
-  min-height: 20px;
-  text-align: center;
-}
-
 .note {
-  font-size: 12px;
+  flex-shrink: 0;
+  color: var(--blog-post-color);
+  font-size: 0.65rem;
+  line-height: 1.4;
 }

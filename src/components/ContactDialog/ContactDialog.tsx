@@ -78,9 +78,9 @@ const ContactDialog = () => {
         <div className={styles.top}>
           <div>
             <h2 id="contact-title" className={styles.title}>
-              Get in touch
+              Drop me a line
             </h2>
-            <p>Write me a message and I&apos;ll write back.</p>
+            <p className={styles.intro}>A question, an idea or just a hello – my inbox isn&apos;t picky.</p>
           </div>
           <button type="button" aria-label="Close" onClick={() => setIsOpen(false)} className={styles.close}>
             <Close aria-hidden="true" />
@@ -95,19 +95,23 @@ const ContactDialog = () => {
             E-mail
             <input name="email" type="email" required maxLength={200} autoComplete="email" className={styles.input} />
           </label>
-          <label className={styles.field}>
+          {/* On a short screen this field gets shorter, so the window itself never scrolls. */}
+          <label className={`${styles.field} ${styles['message-field']}`}>
             Message
             <textarea name="message" required maxLength={5000} rows={5} className={styles.input} />
           </label>
           {/* People don't see it, spam bots tick it. */}
           <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
-          <button type="submit" disabled={status === 'sending'} className={styles.send}>
-            {status === 'sending' ? 'Sending…' : 'Send message'}
-          </button>
-          <p role="status" className={styles.status}>
-            {STATUS_TEXT[status]}
-          </p>
-          <p className={styles.note}>Your message reaches my inbox through Web3Forms. I only use your name and e-mail address to write back to you.</p>
+          {/* The status message on the left, the Send button on the right. */}
+          <div className={styles.actions}>
+            <p role="status" className={styles.status}>
+              {STATUS_TEXT[status]}
+            </p>
+            <button type="submit" disabled={status === 'sending'} className={styles.send}>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+          </div>
+          <p className={styles.note}>Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</p>
         </form>
       </dialog>
     </>
